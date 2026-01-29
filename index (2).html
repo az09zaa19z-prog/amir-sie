@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Ramadan Gift</title>
+<style>
+body {
+    background: radial-gradient(circle at top, #2b1055, #000);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    text-align: center;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* الصفحتين رومانسية */
+.container {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+h2, h3 {
+    color:#ff85a2;
+    text-shadow: 0 0 15px rgba(255,182,193,0.8);
+    margin-bottom:10px;
+}
+
+input {
+    padding: 12px;
+    width: 220px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,77,109,0.8);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+/* مطر الإيموجي */
+.emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    from { transform: translateY(0); }
+    to { transform: translateY(110vh); }
+}
+
+/* الفيديو صغير */
+video {
+    width:100%;
+    max-width: 700px;
+    height: auto;
+    max-height: 180px;
+    border-radius: 15px;
+    box-shadow:0 0 20px rgba(255,192,203,0.6);
+    margin-bottom: 20px;
+}
+
+/* الدعاء داخل إطار */
+.dua-box {
+    direction: rtl;
+    text-align: right;
+    line-height: 2;
+    font-size: 18px;
+    margin: 20px auto;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border: 3px solid #ff69b4;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255,192,203,0.5);
+}
+
+/* الموبايل */
+@media (max-width: 500px) {
+    video {
+        width: 80%;
+        max-width: 220px;
+        max-height: 160px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- صفحة الدخول -->
+<div class="container" id="login">
+    <h2>✨رمضانك نور وطاعة وقرب من الله 🌙</h2>
+    <h3>أجمل قمر واجمل دكتوره ♥</h3>
+    <h3>❤🌹Basent </h3>
+    <input type="password" id="pass" placeholder="ادخلي الباسورد ياقمر ♥">
+    <br>
+    <button onclick="check()">دخول 💖</button>
+</div>
+
+<!-- صفحة الدعاء -->
+<div class="container hidden" id="dua">
+
+    <!-- الفيديو -->
+    <video id="ramadanVideo" loop playsinline>
+        <source src="ramadan.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو
+    </video>
+
+    <!-- الدعاء داخل إطار -->
+    <div class="dua-box">
+وبما أن باقي 19 يوم على رمضان حبيت أكون أول من يهنيكي 🌙✨<br>
+اللهم اجعل قلبك دائمًا مطمئنًا وسعيدًا 💖<br>
+وارزقك لحظات مليانة فرح وراحة،<br>
+واجعل كل يوم من أيامك قريب من كل اللي تتمنيه ✨<br>
+اللهم اجعل هذا الشهر المبارك بداية لكل خير في حياتك،<br>
+وارزقك الصحة والعافية والسعادة الدائمة،<br>
+واجعل قلبك يفيض حبًا وأملًا في كل لحظة 💖<br>
+اللهم حقق لك كل أحلامك الصغيرة والكبيرة،<br>
+واجعل خطواتك في حياتك دائمًا مباركة،<br>
+وارزقك النجاح والتوفيق في كل شيء تقومين به 🌸<br>
+اللهم اجعل دعائي سببًا في سعادة قلبك وراحة روحك،<br>
+واحفظك لي وللخير الذي أراه فيك دائمًا،<br>
+واجعل رمضان هذا العام مليء بالبركة والنور والطمأنينة،<br>
+وبالمناسبة، اللهم اجعل الزمالك يفرحك في كل ماتش ويكسب على طول،<br>
+بس لو خسر يوم، خليها ضحكة ونكتة بينا 😂⚽
+    </div>
+
+    <!-- زر غلق الصفحة -->
+    <button onclick="window.close()">لا تنسيني من صالح دعائك ياقمري 😉♥</button>
+
+</div>
+
+<script>
+// التحقق من الباسورد
+function check() {
+    var p = document.getElementById("pass").value;
+
+    if (p === "7122010") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dua").classList.remove("hidden");
+
+        const video = document.getElementById("ramadanVideo");
+        video.muted = false;
+        video.currentTime = 0;
+        video.play();
+
+        startEmojis();
+    } else {
+        alert("الباسورد غلط حاول تاني ياقمر 😉");
+    }
+}
+
+// مطر الإيموجي
+const emojis = ["🌙", "🏮", "💖","✨"];
+function createEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(emoji);
+    setTimeout(() => { emoji.remove(); }, 8000);
+}
+
+let emojiInterval;
+function startEmojis() {
+    emojiInterval = setInterval(createEmoji, 300);
+}
+</script>
+
+</body>
+</html>
